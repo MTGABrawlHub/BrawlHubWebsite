@@ -1,0 +1,301 @@
+:root {
+  --bg: #14161b;
+  --border: #2a2d35;
+  --text: #efe9dd;
+  --muted: #9b978c;
+  --accent: #e63946;
+  --accent-hover: #f0525e;
+  --column: 80rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .logo {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Header */
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem max(1.5rem, calc((100vw - var(--column)) / 2));
+}
+
+.logo {
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+
+/* Hero: sliding art behind, text on the left, fading into the page */
+.HomePageAnnoucment {
+  position: relative;
+  overflow: hidden;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 7rem max(1.5rem, calc((100vw - var(--column)) / 2)) 5rem;
+  background-color: var(--bg);
+}
+
+/* The row of images that slides left */
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transition: transform 0.9s ease-in-out;
+}
+
+.hero-slides img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* Dark fade so the text stays readable on any image */
+.HomePageAnnoucment::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, var(--bg) 5%, rgba(20, 22, 27, 0.85) 35%, rgba(20, 22, 27, 0) 70%),
+    linear-gradient(to top, var(--bg), rgba(20, 22, 27, 0) 25%);
+}
+
+.HomePageAnnoucment h1,
+.HomePageAnnoucment p,
+.hero-actions {
+  position: relative;
+  z-index: 2;
+}
+
+/* Slide indicators */
+.hero-dots {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.5rem;
+  left: max(1.5rem, calc((100vw - var(--column)) / 2));
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-dots button {
+  width: 1.75rem;
+  height: 1.25rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.3);
+  background-clip: content-box;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.hero-dots button.active {
+  background: var(--accent);
+  background-clip: content-box;
+}
+
+.HomePageAnnoucment h1 {
+  max-width: 11ch;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+}
+
+.HomePageAnnoucment p {
+  max-width: 28rem;
+  font-size: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.DiscordButton {
+  display: inline-block;
+  background-color: var(--accent);
+  color: #fff;
+  padding: 0.85rem 2.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.DiscordButton:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.HeroLink {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.HeroLink:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* Sections */
+.section {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.section h2 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+/* Top decks: a ranked list */
+.deck-list {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.deck-row {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.deck-row:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.rank {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2rem;
+  color: var(--muted);
+}
+
+.deck-row h3 {
+  font-size: 1.4rem;
+}
+
+.deck-row p {
+  color: var(--muted);
+}
+
+.deck-row a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.deck-row a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.commander-label {
+  color: #e63946;
+  font-weight: 600;
+}
+
+
+/* Footer */
+footer {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Phones */
+@media (max-width: 700px) {
+  .HomePageAnnoucment::before {
+    background: linear-gradient(to bottom, rgba(20, 22, 27, 0.55), var(--bg) 90%);
+  }
+
+  .hero-slides img {
+    object-position: 65% center;
+  }
+
+  .deck-row {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .deck-row a {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+.pairings-wrapper {
+    overflow-x: auto;
+}
+
+.pairings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.pairings-table th {
+    background: var(--accent);
+    color: white;
+    padding: 1rem;
+    text-align: left;
+}
+
+.pairings-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.pairings-table tr:nth-child(even) {
+    background: rgba(255,255,255,0.03);
+}

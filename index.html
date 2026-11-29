@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Brawl Hub - Historic Brawl Community</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="HomePage.css" />
+</head>
+
+<body>
+  <header>
+    <div class="logo">Brawl Hub</div>
+    <div id="navbar"> View Data</div>
+  </header>
+
+  <section class="HomePageAnnoucment">
+    <!-- Add or remove images here. Each one becomes a slide. -->
+    <div class="hero-slides">
+      <img src="images\HomePage1.jpg" />
+      <img src="images\HomePage2.jpg" alt="" />
+      <img src="images\HomePage3.jpg" alt="" />
+    </div>
+    <h1>Welcome to Brawl Hub</h1>
+    <p>The home for MTGA Brawl.</p>
+    <div class="hero-actions">
+      <a class="DiscordButton" href="https://discord.gg/uaQ9XqME">Join our Discord</a>
+      <a class="HeroLink" href="#decks">See Parings</a>
+    </div>
+    <div class="hero-dots"></div>
+  </section>
+
+  <section class="section" id="decks">
+    <h2>Top Decks of Season 30</h2>
+    <ol class="deck-list">
+      <li class="deck-row">
+        <span class="rank">1</span>
+        <div>
+          <h3>AttSalibao</h3>
+          <p><span class="commander-label">Commander: </span>Arius, Flyby Trawler</p>
+        </div>
+        <a href="https://moxfield.com/decks/SYpcXG3RBkakA3AxVbQ7VA">View deck</a>
+      </li>
+      <li class="deck-row">
+        <span class="rank">2</span>
+        <div>
+          <h3>Toast</h3>
+          <p><span class="commander-label">Commander: </span> Emry, Lurker of the Loch</p>
+        </div>
+        <a href="https://moxfield.com/decks/WFOPt9eErEKVWMLKuya4Dw">View deck</a>
+      </li>
+      
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>This Week's Pairings</h2>
+
+    <div class="pairings-wrapper">
+        <table class="pairings-table">
+      
+            <tbody id="pairings-body">
+            </tbody>
+        </table>
+    </div>
+</section>
+
+  <footer>
+    <p>Not affiliated with Wizards of the Coast</p>
+  </footer>
+
+  <script>
+    const track = document.querySelector('.hero-slides');
+    const dotBox = document.querySelector('.hero-dots');
+    const count = track.children.length;
+    const SECONDS = 7;
+
+    // Copy of the first image at the end so the loop never rewinds
+    track.appendChild(track.children[0].cloneNode(true));
+
+    let current = 0;
+    let timer;
+
+    // One dot per image
+    for (let n = 0; n < count; n++) {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', 'Show image ' + (n + 1));
+      dot.addEventListener('click', () => { show(n); restart(); });
+      dotBox.appendChild(dot);
+    }
+
+    function show(n, animate = true) {
+      track.style.transition = animate ? '' : 'none';
+      if (!animate) track.offsetHeight; // apply the instant jump
+      current = n;
+      track.style.transform = 'translateX(-' + n * 100 + '%)';
+      [...dotBox.children].forEach((d, k) => d.classList.toggle('active', k === n % count));
+    }
+
+    // After sliding onto the copy, jump back to the real first image
+    track.addEventListener('transitionend', () => {
+      if (current === count) show(0, false);
+    });
+
+    function restart() {
+      clearInterval(timer);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timer = setInterval(() => {
+          show((current + 1) % (count + 1));
+        }, SECONDS * 1000);
+
+      }
+    }
+    show(0, false);
+    restart();
+
+  fetch('pairings.json')
+    .then(response => response.json())
+    .then(data => {
+
+        const body = document.getElementById('pairings-body');
+
+        data.forEach(player => {
+
+            const row = document.createElement('tr');
+
+            row.innerHTML = `
+                <td>${player.player}</td>
+                <td>${player.opponents[0] || ''}</td>
+                <td>${player.opponents[1] || ''}</td>
+                <td>${player.opponents[2] || ''}</td>
+            `;
+
+            body.appendChild(row);
+        });
+
+    })
+    .catch(error => {
+        console.error('Failed to load pairings:', error);
+    });
+  </script>
+</body>
+</html>
