@@ -1,0 +1,233 @@
+[
+    {
+        "player": "AbiNormal#87477",
+        "opponents": [
+            "Grimstien",
+            "nimble#25347",
+            "Rolink91#99661"
+        ]
+    },
+    {
+        "player": "Albo#88820",
+        "opponents": [
+            "LeSabreur#77811",
+            "Mortred99#46602",
+            "Noyan-Dar#47527"
+        ]
+    },
+    {
+        "player": "Azathoth #36006",
+        "opponents": [
+            "FeelTheFern#32545",
+            "NeoBlackStar#28449",
+            "Terminatoaster#88195"
+        ]
+    },
+    {
+        "player": "Dndmade#71641",
+        "opponents": [
+            "Luke99HS#92074",
+            "therealchampion15#15263"
+        ]
+    },
+    {
+        "player": "Erasmus#29113",
+        "opponents": [
+            "proletariatchariot#67521",
+            "Rolink91#99661",
+            "VitoGT#16928"
+        ]
+    },
+    {
+        "player": "faTahlia#21744",
+        "opponents": [
+            "Mortred99#46602",
+            "Noyan-Dar#47527",
+            "Oasis#13941"
+        ]
+    },
+    {
+        "player": "FeelTheFern#32545",
+        "opponents": [
+            "Azathoth #36006",
+            "NeoBlackStar#28449",
+            "Terminatoaster#88195"
+        ]
+    },
+    {
+        "player": "fireboy12901#15782",
+        "opponents": [
+            "GeeGee#33225",
+            "Leafsnail#22998",
+            "mcbeth149#88619"
+        ]
+    },
+    {
+        "player": "GeeGee#33225",
+        "opponents": [
+            "fireboy12901#15782",
+            "Leafsnail#22998",
+            "mcbeth149#88619"
+        ]
+    },
+    {
+        "player": "Grimstien",
+        "opponents": [
+            "AbiNormal#87477",
+            "LeSabreur#77811",
+            "nimble#25347"
+        ]
+    },
+    {
+        "player": "Leafsnail#22998",
+        "opponents": [
+            "fireboy12901#15782",
+            "GeeGee#33225",
+            "mcbeth149#88619"
+        ]
+    },
+    {
+        "player": "LeSabreur#77811",
+        "opponents": [
+            "Albo#88820",
+            "Grimstien",
+            "nimble#25347"
+        ]
+    },
+    {
+        "player": "linux2277#10240",
+        "opponents": [
+            "Logic.Err0r$04251",
+            "Proshaka#53356",
+            "Therai#27129"
+        ]
+    },
+    {
+        "player": "Logic.Err0r$04251",
+        "opponents": [
+            "linux2277#10240",
+            "Proshaka#53356",
+            "Therai#27129"
+        ]
+    },
+    {
+        "player": "Luke99HS#92074",
+        "opponents": [
+            "Dndmade#71641",
+            "Oasis#13941",
+            "therealchampion15#15263"
+        ]
+    },
+    {
+        "player": "mcbeth149#88619",
+        "opponents": [
+            "fireboy12901#15782",
+            "GeeGee#33225",
+            "Leafsnail#22998"
+        ]
+    },
+    {
+        "player": "Mortred99#46602",
+        "opponents": [
+            "Albo#88820",
+            "faTahlia#21744",
+            "Noyan-Dar#47527"
+        ]
+    },
+    {
+        "player": "NeoBlackStar#28449",
+        "opponents": [
+            "Azathoth #36006",
+            "FeelTheFern#32545",
+            "Terminatoaster#88195"
+        ]
+    },
+    {
+        "player": "nimble#25347",
+        "opponents": [
+            "AbiNormal#87477",
+            "Grimstien",
+            "LeSabreur#77811"
+        ]
+    },
+    {
+        "player": "Noyan-Dar#47527",
+        "opponents": [
+            "Albo#88820",
+            "faTahlia#21744",
+            "Mortred99#46602"
+        ]
+    },
+    {
+        "player": "Oasis#13941",
+        "opponents": [
+            "faTahlia#21744",
+            "Luke99HS#92074",
+            "therealchampion15#15263"
+        ]
+    },
+    {
+        "player": "proletariatchariot#67521",
+        "opponents": [
+            "Erasmus#29113",
+            "scottyfel#86752",
+            "VitoGT#16928"
+        ]
+    },
+    {
+        "player": "Proshaka#53356",
+        "opponents": [
+            "linux2277#10240",
+            "Logic.Err0r$04251",
+            "Therai#27129"
+        ]
+    },
+    {
+        "player": "Rolink91#99661",
+        "opponents": [
+            "AbiNormal#87477",
+            "Erasmus#29113",
+            "scottyfel#86752"
+        ]
+    },
+    {
+        "player": "scottyfel#86752",
+        "opponents": [
+            "proletariatchariot#67521",
+            "Rolink91#99661",
+            "VitoGT#16928"
+        ]
+    },
+    {
+        "player": "Terminatoaster#88195",
+        "opponents": [
+            "Azathoth #36006",
+            "FeelTheFern#32545",
+            "NeoBlackStar#28449"
+        ]
+    },
+    {
+        "player": "Therai#27129",
+        "opponents": [
+            "linux2277#10240",
+            "Logic.Err0r$04251",
+            "Proshaka#53356"
+        ]
+    },
+    {
+        "player": "therealchampion15#15263",
+        "opponents": [
+            "Dndmade#71641",
+            "Luke99HS#92074",
+            "Oasis#13941"
+        ]
+    },
+    {
+        "player": "VitoGT#16928",
+        "opponents": [
+            "Erasmus#29113",
+            "proletariatchariot#67521",
+            "scottyfel#86752"
+        ]
+    }
+]
